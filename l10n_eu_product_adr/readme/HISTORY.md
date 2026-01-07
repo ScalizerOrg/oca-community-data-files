@@ -1,3 +1,8 @@
+## 18.0.1.1.0 (2026-01-07)
+
+- \[IMP\] Made the scope at which the dangerous goods is specified (whole
+  template or by variant) selected explicitly.
+
 ## 14.0.1.0.0 (2021-05-04)
 
 - \[BREAKING\] Gather dangerous goods attributes on a new model

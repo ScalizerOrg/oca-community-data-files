@@ -1,5 +1,6 @@
 # Copyright 2019 Iryna Vyshnevska (Camptocamp)
 # Copyright 2021 Opener B.V. <stefan@opener.amsterdam>
+# Copyright 2026 Scalizer (<https://www.scalizer.fr>)
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl)
 from odoo import api, fields, models
 from odoo.exceptions import UserError
@@ -11,6 +12,8 @@ class ProductTemplate(models.Model):
 
     adr_goods_on_variants = fields.Boolean(
         compute="_compute_adr_goods_on_variants",
+        inverse="_inverse_adr_goods_on_variants",
+        store=True,
         help="Indicates whether the adr configuration is different for each variant.",
     )
     is_dangerous = fields.Boolean(
@@ -20,12 +23,30 @@ class ProductTemplate(models.Model):
         compute="_compute_adr_goods_id", store=True, readonly=False
     )
 
-    @api.depends("product_variant_ids.adr_goods_id")
+    @api.depends(
+        lambda model: (
+            f"product_variant_ids.{field}" for field in model._get_adr_fields()
+        )
+    )
     def _compute_adr_goods_on_variants(self):
+        adr_fields = self._get_adr_fields()
         for template in self:
-            template.adr_goods_on_variants = not all(
-                product.adr_goods_id == (template.product_variant_ids[0].adr_goods_id)
-                for product in template.product_variant_ids[1:]
+            template.adr_goods_on_variants = any(
+                len(set(product[field] for product in template.product_variant_ids)) > 1
+                for field in adr_fields
+            )
+
+    def _inverse_adr_goods_on_variants(self):
+        """Revert to template-level settings."""
+        adr_fields = self._get_adr_fields()
+        for template in self.filtered(lambda t: not t.adr_goods_on_variants):
+            template.product_variant_ids.write(
+                {
+                    field: template._fields[field].convert_to_write(
+                        template[field], template
+                    )
+                    for field in adr_fields
+                }
             )
 
     def _compute_adr_template_field_from_variant_field(self, fname, default=False):

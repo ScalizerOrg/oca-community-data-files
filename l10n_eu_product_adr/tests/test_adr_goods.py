@@ -20,6 +20,18 @@ class TestAdrModels(TransactionCase):
         cls.value_l = cls.env["product.attribute.value"].create(
             {"name": "L", "attribute_id": cls.size_attr.id}
         )
+        cls.dynamic_attr = cls.env["product.attribute"].create(
+            {"name": "Dynamic", "create_variant": "dynamic"}
+        )
+        cls.dyn_value_a = cls.env["product.attribute.value"].create(
+            {"name": "A", "attribute_id": cls.dynamic_attr.id}
+        )
+        cls.dyn_value_b = cls.env["product.attribute.value"].create(
+            {"name": "B", "attribute_id": cls.dynamic_attr.id}
+        )
+        cls.dyn_value_c = cls.env["product.attribute.value"].create(
+            {"name": "C", "attribute_id": cls.dynamic_attr.id}
+        )
         cls.goods1 = cls.env.ref("l10n_eu_product_adr.adr_goods_0065")
         cls.goods2 = cls.env.ref("l10n_eu_product_adr.adr_goods_0066")
 
@@ -158,3 +170,39 @@ class TestAdrModels(TransactionCase):
         self.assertTrue(
             var.adr_goods_id == self.goods1 for var in template.product_variant_ids
         )
+
+    def test_06_product_dynamic_variant_create(self):
+        """Settings saved when creating a template with dynamic variants."""
+        template = self.env["product.template"].create(
+            {
+                "name": "Sofa",
+                "attribute_line_ids": [
+                    (
+                        0,
+                        0,
+                        {
+                            "attribute_id": self.size_attr.id,
+                            "value_ids": [(4, self.value_s.id), (4, self.value_m.id)],
+                        },
+                    ),
+                    (
+                        0,
+                        0,
+                        {
+                            "attribute_id": self.dynamic_attr.id,
+                            "value_ids": [
+                                (4, self.dyn_value_a.id),
+                                (4, self.dyn_value_b.id),
+                            ],
+                        },
+                    ),
+                ],
+                "adr_goods_id": self.goods1.id,
+                "is_dangerous": True,
+            }
+        )
+        combinations = template._get_possible_combinations()
+        self.assertEqual(len(template.product_variant_ids), 0)
+        self.assertEqual(template.adr_goods_id, self.goods1)
+        var1 = template._create_product_variant(next(combinations))
+        self.assertEqual(var1.adr_goods_id, self.goods1)

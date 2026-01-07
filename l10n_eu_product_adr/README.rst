@@ -56,7 +56,9 @@ the dangerous goods that applies to this particular product, out of a
 list of dangerous goods that represents Table A from chapter 3 of the
 ADR specifications document.
 
-It is possible to specify a different, or no goods per product variant.
+It is possible to specify a different, or no goods per product variant,
+by first checking "Dangerous goods settings on each variant" in the
+product form.
 
 The data in this module is generated based on a spreadsheet from
 https://cepa.be. This spreadsheet, just like the specifications
@@ -93,6 +95,12 @@ Known issues / Roadmap
 Changelog
 =========
 
+18.0.1.1.0 (2026-01-07)
+-----------------------
+
+- [IMP] Made the scope at which the dangerous goods is specified (whole
+  template or by variant) selected explicitly.
+
 14.0.1.0.0 (2021-05-04)
 -----------------------
 
@@ -128,6 +136,7 @@ Contributors
 - Vyshnevska Iryna <i.vyshnevska@mobilunity.com>
 - Isaac Gallart <igallart@puntsistemes.es>
 - Chau Le <chaulb@trobz.com>
+- Julien Hémono <julien@scalizer.fr>
 
 Other credits
 -------------
