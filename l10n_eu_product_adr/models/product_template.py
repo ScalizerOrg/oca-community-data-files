@@ -14,15 +14,10 @@ class ProductTemplate(models.Model):
         help="Indicates whether the adr configuration is different for each variant.",
     )
     is_dangerous = fields.Boolean(
-        related="product_variant_ids.is_dangerous",
-        readonly=False,
-        help="This product belongs to a dangerous class",
+        compute="_compute_is_dangerous", store=True, readonly=False
     )
     adr_goods_id = fields.Many2one(
-        "adr.goods",
-        "Dangerous Goods",
-        related="product_variant_ids.adr_goods_id",
-        readonly=False,
+        compute="_compute_adr_goods_id", store=True, readonly=False
     )
 
     @api.depends("product_variant_ids.adr_goods_id")
@@ -33,19 +28,31 @@ class ProductTemplate(models.Model):
                 for product in template.product_variant_ids[1:]
             )
 
+    def _compute_adr_template_field_from_variant_field(self, fname, default=False):
+        for template in self.filtered("product_variant_id"):
+            template[fname] = template.product_variant_id[fname]
+
+    @api.depends("product_variant_ids.is_dangerous")
+    def _compute_is_dangerous(self):
+        self._compute_adr_template_field_from_variant_field("is_dangerous")
+
+    @api.depends("product_variant_ids.adr_goods_id")
+    def _compute_adr_goods_id(self):
+        self._compute_adr_template_field_from_variant_field("adr_goods_id")
+
     def write(self, values):
         """Delegate dangerous goods fields to variants
 
         while preventing a sweeping change over variants with different settings
         """
-        values = values.copy()
         variant_vals = {}
         for field in ("is_dangerous", "adr_goods_id"):
             if field in values:
-                variant_vals[field] = values.pop(field)
-        res = super().write(values)
+                variant_vals[field] = values[field]
         if variant_vals:
-            if any(template.adr_goods_on_variants for template in self):
+            if values.get("adr_goods_on_variants", False) or any(
+                template.adr_goods_on_variants for template in self
+            ):
                 raise UserError(
                     self.env._(
                         "There are different dangerous goods configured on "
@@ -54,6 +61,8 @@ class ProductTemplate(models.Model):
                         "variant separately."
                     )
                 )
+        res = super().write(values)
+        if variant_vals:
             self.mapped("product_variant_ids").write(variant_vals)
         return res
 
