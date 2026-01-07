@@ -1872,6 +1872,13 @@ msgid "Adr Goods On Variants"
 msgstr ""
 
 #. module: l10n_eu_product_adr
+#: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_adr_mixin__adr_label_ids
+#: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_product__adr_label_ids
+#: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_template__adr_label_ids
+msgid "Adr Label"
+msgstr ""
+
+#. module: l10n_eu_product_adr
 #: model_terms:ir.ui.view,arch_db:l10n_eu_product_adr.adr_goods_view_form
 msgid "Archived"
 msgstr ""
@@ -4070,6 +4077,7 @@ msgstr ""
 #. module: l10n_eu_product_adr
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_adr_goods__class_id
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_adr_label__class_id
+#: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_adr_mixin__adr_class_id
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_product__adr_class_id
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_template__adr_class_id
 #: model_terms:ir.ui.view,arch_db:l10n_eu_product_adr.adr_goods_view_search
@@ -4084,6 +4092,7 @@ msgstr ""
 
 #. module: l10n_eu_product_adr
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_adr_goods__classification_code
+#: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_adr_mixin__adr_classification_code
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_product__adr_classification_code
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_template__adr_classification_code
 msgid "Classification Code"
@@ -4857,9 +4866,7 @@ msgstr ""
 
 #. module: l10n_eu_product_adr
 #: model_terms:ir.ui.view,arch_db:l10n_eu_product_adr.product_template_form_view
-msgid ""
-"Dangerous goods settings differ per variant of this product. Please "
-"configure the dangerous goods settings on each variant."
+msgid "Dangerous goods settings on each variant"
 msgstr ""
 
 #. module: l10n_eu_product_adr
@@ -6799,6 +6806,7 @@ msgid "Infectious substances"
 msgstr ""
 
 #. module: l10n_eu_product_adr
+#: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_adr_mixin__is_dangerous
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_product__is_dangerous
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_template__is_dangerous
 msgid "Is Dangerous"
@@ -7101,8 +7109,6 @@ msgstr ""
 
 #. module: l10n_eu_product_adr
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_adr_goods__label_ids
-#: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_product__adr_label_ids
-#: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_template__adr_label_ids
 #: model_terms:ir.ui.view,arch_db:l10n_eu_product_adr.adr_goods_view_form
 #: model_terms:ir.ui.view,arch_db:l10n_eu_product_adr.product_template_form_view
 msgid "Labels"
@@ -7126,6 +7132,7 @@ msgstr ""
 
 #. module: l10n_eu_product_adr
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_adr_goods__limited_quantity
+#: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_adr_mixin__adr_limited_quantity
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_product__adr_limited_quantity
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_template__adr_limited_quantity
 msgid "Limited Quantity"
@@ -7133,6 +7140,7 @@ msgstr ""
 
 #. module: l10n_eu_product_adr
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_adr_goods__limited_quantity_uom_id
+#: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_adr_mixin__adr_limited_quantity_uom_id
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_product__adr_limited_quantity_uom_id
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_template__adr_limited_quantity_uom_id
 msgid "Limited Quantity UoM"
@@ -10193,6 +10201,7 @@ msgstr ""
 
 #. module: l10n_eu_product_adr
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_adr_goods__packing_instruction_ids
+#: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_adr_mixin__adr_packing_instruction_ids
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_product__adr_packing_instruction_ids
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_template__adr_packing_instruction_ids
 msgid "Packing Instructions"
@@ -10201,6 +10210,11 @@ msgstr ""
 #. module: l10n_eu_product_adr
 #: model:ir.model,name:l10n_eu_product_adr.model_product_template
 msgid "Product"
+msgstr ""
+
+#. module: l10n_eu_product_adr
+#: model:ir.model,name:l10n_eu_product_adr.model_product_adr_mixin
+msgid "Product ADR Mixin"
 msgstr ""
 
 #. module: l10n_eu_product_adr
@@ -12460,8 +12474,6 @@ msgstr ""
 
 #. module: l10n_eu_product_adr
 #: model:ir.model.fields,help:l10n_eu_product_adr.field_adr_goods__label_ids
-#: model:ir.model.fields,help:l10n_eu_product_adr.field_product_product__adr_label_ids
-#: model:ir.model.fields,help:l10n_eu_product_adr.field_product_template__adr_label_ids
 msgid ""
 "The labels/placards (see 5.2.2.2 and 5.3.1.7) that have to be affixed to "
 "packages, containers, tank-containers, portable tanks, MEGCs and vehicles.)"
@@ -12477,6 +12489,7 @@ msgid ""
 msgstr ""
 
 #. module: l10n_eu_product_adr
+#: model:ir.model.fields,help:l10n_eu_product_adr.field_product_adr_mixin__is_dangerous
 #: model:ir.model.fields,help:l10n_eu_product_adr.field_product_product__is_dangerous
 #: model:ir.model.fields,help:l10n_eu_product_adr.field_product_template__is_dangerous
 msgid "This product belongs to a dangerous class"
@@ -12507,6 +12520,7 @@ msgstr ""
 
 #. module: l10n_eu_product_adr
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_adr_goods__transport_category
+#: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_adr_mixin__adr_transport_category
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_product__adr_transport_category
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_template__adr_transport_category
 #: model_terms:ir.ui.view,arch_db:l10n_eu_product_adr.adr_goods_view_search
@@ -12515,6 +12529,7 @@ msgstr ""
 
 #. module: l10n_eu_product_adr
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_adr_goods__tunnel_restriction_code
+#: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_adr_mixin__adr_tunnel_restriction_code
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_product__adr_tunnel_restriction_code
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_product_template__adr_tunnel_restriction_code
 #: model_terms:ir.ui.view,arch_db:l10n_eu_product_adr.adr_goods_view_search

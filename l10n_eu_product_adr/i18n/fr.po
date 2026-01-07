@@ -5091,12 +5091,8 @@ msgstr "Instructions d'emballage de marchandise dangereuse"
 
 #. module: l10n_eu_product_adr
 #: model_terms:ir.ui.view,arch_db:l10n_eu_product_adr.product_template_form_view
-msgid ""
-"Dangerous goods settings differ per variant of this product. Please "
-"configure the dangerous goods settings on each variant."
-msgstr ""
-"Les paramètres de matière dangereuse de ce produit diffèrent selon la "
-"variante. Veuillez configurer ces paramètres sur chaque variante."
+msgid "Dangerous goods settings on each variant"
+msgstr "Configuration des marchandises dangereuses sur chaque variante"
 
 #. module: l10n_eu_product_adr
 #: model:ir.model.fields,field_description:l10n_eu_product_adr.field_adr_class__display_name
@@ -10793,6 +10789,11 @@ msgstr "Instructions d'emballage"
 #: model:ir.model,name:l10n_eu_product_adr.model_product_template
 msgid "Product"
 msgstr "Produit"
+
+#. module: l10n_eu_product_adr
+#: model:ir.model,name:l10n_eu_product_adr.model_product_adr_mixin
+msgid "Product ADR Mixin"
+msgstr "Produit ADR - Mixin"
 
 #. module: l10n_eu_product_adr
 #: model:ir.model,name:l10n_eu_product_adr.model_product_product

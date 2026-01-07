@@ -3,6 +3,7 @@ from . import adr_goods
 from . import adr_label
 from . import adr_packing_instruction
 from . import common
+from . import product_adr_mixin
 from . import product_product
 from . import product_template
 from . import stock_move

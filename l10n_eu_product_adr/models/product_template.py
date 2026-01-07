@@ -6,7 +6,8 @@ from odoo.exceptions import UserError
 
 
 class ProductTemplate(models.Model):
-    _inherit = "product.template"
+    _name = "product.template"
+    _inherit = [_name, "product.adr.mixin"]
 
     adr_goods_on_variants = fields.Boolean(
         compute="_compute_adr_goods_on_variants",
@@ -22,29 +23,6 @@ class ProductTemplate(models.Model):
         "Dangerous Goods",
         related="product_variant_ids.adr_goods_id",
         readonly=False,
-    )
-    adr_class_id = fields.Many2one(
-        "adr.class", related="product_variant_ids.adr_goods_id.class_id"
-    )
-    adr_classification_code = fields.Char(related="adr_goods_id.classification_code")
-    adr_label_ids = fields.Many2many(
-        "adr.label", related="product_variant_ids.adr_goods_id.label_ids"
-    )
-    adr_limited_quantity = fields.Float(
-        related="product_variant_ids.adr_goods_id.limited_quantity",
-    )
-    adr_limited_quantity_uom_id = fields.Many2one(
-        related="product_variant_ids.adr_goods_id.limited_quantity_uom_id",
-    )
-    adr_packing_instruction_ids = fields.Many2many(
-        "adr.packing.instruction",
-        related="product_variant_ids.adr_goods_id.packing_instruction_ids",
-    )
-    adr_transport_category = fields.Selection(
-        related="product_variant_ids.adr_goods_id.transport_category"
-    )
-    adr_tunnel_restriction_code = fields.Selection(
-        related="product_variant_ids.adr_goods_id.tunnel_restriction_code",
     )
 
     @api.depends("product_variant_ids.adr_goods_id")
@@ -78,15 +56,6 @@ class ProductTemplate(models.Model):
                 )
             self.mapped("product_variant_ids").write(variant_vals)
         return res
-
-    @api.onchange("is_dangerous")
-    def onchange_is_dangerous(self):
-        """Remove the dangerous goods attribute from the product
-
-        (when is_dangerous is deselected)
-        """
-        if not self.is_dangerous and self.adr_goods_id:
-            self.adr_goods_id = False
 
     @api.model_create_multi
     def create(self, vals_list):
