@@ -45,10 +45,8 @@ class ProductTemplate(models.Model):
 
         while preventing a sweeping change over variants with different settings
         """
-        variant_vals = {}
-        for field in ("is_dangerous", "adr_goods_id"):
-            if field in values:
-                variant_vals[field] = values[field]
+        adr_fields = self._get_adr_fields()
+        variant_vals = {field: values[field] for field in adr_fields & values.keys()}
         if variant_vals:
             if values.get("adr_goods_on_variants", False) or any(
                 template.adr_goods_on_variants for template in self
@@ -70,11 +68,9 @@ class ProductTemplate(models.Model):
     def create(self, vals_list):
         """Propagate the template's adr settings on the created variants"""
         res = super().create(vals_list)
+        adr_fields = self._get_adr_fields()
         for template, vals in zip(res, vals_list, strict=False):
-            variant_vals = {}
-            for field in ("is_dangerous", "adr_goods_id"):
-                if field in vals:
-                    variant_vals[field] = vals[field]
-                if variant_vals:
-                    template.product_variant_ids.write(variant_vals)
+            variant_vals = {field: vals[field] for field in adr_fields & vals.keys()}
+            if variant_vals:
+                template.product_variant_ids.write(variant_vals)
         return res

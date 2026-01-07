@@ -46,3 +46,6 @@ class ProductAdrMixin(models.AbstractModel):
         """
         if not self.is_dangerous and self.adr_goods_id:
             self.adr_goods_id = False
+
+    def _get_adr_fields(self):
+        return {"is_dangerous", "adr_goods_id"}

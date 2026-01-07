@@ -11,17 +11,17 @@ class ProductProduct(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         """Propagate the template's adr settings when creating variants"""
+        adr_fields = self._get_adr_fields()
         for vals in vals_list:
-            if (
-                "product_tmpl_id" in vals
-                and "adr_goods_id" not in vals
-                and "is_dangerous" not in vals
-            ):
+            if "product_tmpl_id" in vals and not adr_fields & vals.keys():
                 template = self.env["product.template"].browse(vals["product_tmpl_id"])
                 vals.update(
-                    {
-                        "adr_goods_id": template.adr_goods_id.id,
-                        "is_dangerous": template.is_dangerous,
-                    }
+                    (
+                        field,
+                        template._fields[field].convert_to_write(
+                            template[field], template
+                        ),
+                    )
+                    for field in adr_fields
                 )
         return super().create(vals_list)
